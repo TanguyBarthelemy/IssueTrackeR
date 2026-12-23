@@ -856,7 +856,7 @@ plot.IssuesTB <- function(
             new = list(mfrow = c(1L, 2L)),
             code = {
                 plot_resolution_bars(x, n)
-                plot_resolution_ecdf(x)
+                plot_resolution_ecdf(x, verbose = FALSE)
             }
         )
     )

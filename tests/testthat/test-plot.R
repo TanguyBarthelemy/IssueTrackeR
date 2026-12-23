@@ -46,3 +46,32 @@ testthat::test_that("add_n_years generates an error with invalid date", {
 testthat::test_that("add_n_years generates an error with invalid n", {
     expect_error(add_n_years("2023-12-31", n = "bla"))
 })
+
+testthat::test_that("plot resolution-time warns once with no closed issues", {
+    open_issues <- tested_issues
+    open_issues$state <- "open"
+    open_issues$closed_at <- as.POSIXct(NA)
+    empty_issues <- tested_issues[0L, ]
+
+    withr::with_pdf(tempfile(fileext = ".pdf"), {
+        open_warnings <- testthat::capture_warnings(
+            plot(open_issues, type = "resolution-time")
+        )
+        testthat::expect_identical(
+            open_warnings,
+            "x contains no closed issues."
+        )
+
+        empty_warnings <- testthat::capture_warnings(
+            plot(empty_issues, type = "resolution-time")
+        )
+        testthat::expect_identical(
+            empty_warnings,
+            "x contains no closed issues."
+        )
+
+        testthat::expect_no_warning(
+            plot(tested_issues, type = "resolution-time")
+        )
+    })
+})
